@@ -20,3 +20,6 @@ A full-stack food & cold drink ordering web application built with **Python (Fla
 2. Update the `A Record` in Hostinger DNS with the new EC2 Public IP.
 3. Run `bash setup.sh` on the EC2 server.
 4. Update `EC2_HOST` in GitHub Repository Secrets and trigger the GitHub Actions workflow.
+use this commands only(use github project link )
+5. git clone https://github.com
+6. cd craving-food-mart && bash setup.sh
