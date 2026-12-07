@@ -1,8 +1,10 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
 from datetime import datetime
 
 app = Flask(__name__)
+DB_NAME = "data/orders.db"
 os.makedirs("data", exist_ok=True)
 
 # डेटाबेस आणि टेबल तयार करणे
