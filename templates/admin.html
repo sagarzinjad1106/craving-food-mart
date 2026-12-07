@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Craving Food Mart</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; }
+        .header { background-color: #2c3e50; color: white; padding: 15px 20px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #ff5722; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .refresh-btn { background: #27ae60; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>📊 Craving Food Mart - Shop Owner Orders</h2>
+    <a href="/admin" class="refresh-btn">🔄 Refresh Orders</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>वेळ (Time)</th>
+            <th>ग्राहकाचे नाव (Name)</th>
+            <th>मोबाईल (Phone)</th>
+            <th>पत्ता (Delivery Address)</th>
+            <th>ऑर्डर आयटम्स (Items)</th>
+            <th>एकूण बिल (Total)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>#{{ order[0] }}</td>
+            <td>{{ order[6] }}</td>
+            <td><strong>{{ order[1] }}</strong></td>
+            <td>{{ order[2] }}</td>
+            <td>{{ order[3] }}</td>
+            <td>{{ order[4] }}</td>
+            <td><strong>₹{{ order[5] }}</strong></td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="7" style="text-align: center;">अजून कोणतीही ऑर्डर आलेली नाही.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

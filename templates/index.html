@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craving Food Mart - Online Order</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #fff8f0; margin: 0; padding: 0; }
+        .header { background-color: #ff5722; color: white; text-align: center; padding: 20px; }
+        .badge { background-color: #2e7d32; color: white; padding: 5px 12px; border-radius: 20px; font-size: 14px; display: inline-block; margin-top: 8px; }
+        .container { max-width: 600px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .item-card { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 12px 0; }
+        .item-info h4 { margin: 0; color: #333; }
+        .item-info p { margin: 4px 0 0; color: #ff5722; font-weight: bold; }
+        .qty-input { width: 60px; padding: 6px; text-align: center; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; }
+        .form-group { margin-top: 15px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .total-box { background: #fff3e0; padding: 15px; margin-top: 20px; border-radius: 8px; font-size: 18px; font-weight: bold; text-align: right; }
+        .btn-submit { width: 100%; background-color: #ff5722; color: white; border: none; padding: 15px; font-size: 18px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 15px; }
+        .btn-submit:hover { background-color: #e64a19; }
+        .success-msg { background-color: #d4edda; color: #155724; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🍔 Craving Food Mart 🥤</h1>
+    <p>गरमागरम नाश्ता आणि थंडगार कोल्ड्रिंक्स घरपोच!</p>
+    <span class="badge">🚚 100% FREE Home Delivery</span>
+</div>
+
+<div class="container">
+    {% if success %}
+    <div class="success-msg">
+        ✅ तुमची ऑर्डर यशस्वीरित्या नोंदवली गेली आहे! (एकूण बिल: ₹{{ total }})<br>
+        लवकरच तुमची ऑर्डर तुमच्या पत्त्यावर पोहोचेल.
+    </div>
+    {% endif %}
+
+    <form method="POST" oninput="calculateTotal()">
+        <h3>📋 मेन्यू निवडा (Select Items):</h3>
+        {% for item in menu %}
+        <div class="item-card">
+            <div class="item-info">
+                <h4>{{ item.name }}</h4>
+                <p>₹{{ item.price }}</p>
+            </div>
+            <div>
+                Qty: <input type="number" name="qty_{{ item.id }}" class="qty-input" data-price="{{ item.price }}" value="0" min="0" max="50">
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="total-box">
+            Delivery Charge: <span style="color: green;">FREE</span><br>
+            एकूण बिल (Total): ₹<span id="grandTotal">0</span>
+        </div>
+
+        <h3>📍 डिलिव्हरी पत्ता (Delivery Details):</h3>
+        <div class="form-group">
+            <label>तुमचे पूर्ण नाव (Full Name):</label>
+            <input type="text" name="customer_name" required placeholder="उदा. राहुल पाटील">
+        </div>
+        <div class="form-group">
+            <label>मोबाईल नंबर (Mobile Number):</label>
+            <input type="tel" name="phone" required placeholder="उदा. 9876543210">
+        </div>
+        <div class="form-group">
+            <label>संपूर्ण पत्ता (Full Delivery Address):</label>
+            <textarea name="address" rows="3" required placeholder="घर नंबर, बिल्डिंग, जवळची खूण..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">🛒 ऑर्डर कन्फर्म करा (Place Order)</button>
+    </form>
+</div>
+
+<script>
+    function calculateTotal() {
+        let total = 0;
+        const inputs = document.querySelectorAll('.qty-input');
+        inputs.forEach(input => {
+            const qty = parseInt(input.value) || 0;
+            const price = parseInt(input.getAttribute('data-price'));
+            total += qty * price;
+        });
+        document.getElementById('grandTotal').innerText = total;
+    }
+</script>
+
+</body>
+</html>
